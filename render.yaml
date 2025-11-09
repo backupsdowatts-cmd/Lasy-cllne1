@@ -1,0 +1,33 @@
+
+services:
+  - type: web
+    name: lasy-clone
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: >
+      cd backend && npm install && cd ../frontend && npm install
+    startCommand: node backend/server.js
+    envVars:
+      - key: OPENAI_API_KEY
+        scope: env
+      - key: DATABASE_URL
+        scope: env
+      - key: REDIS_URL
+        scope: env
+      - key: AWS_ACCESS_KEY_ID
+        scope: env
+      - key: AWS_SECRET_ACCESS_KEY
+        scope: env
+      - key: AWS_REGION
+        scope: env
+      - key: S3_BUCKET
+        scope: env
+      - key: GOOGLE_CLIENT_ID
+        scope: env
+      - key: GOOGLE_CLIENT_SECRET
+        scope: env
+      - key: NEXTAUTH_SECRET
+        scope: env
+      - key: VERCEL_DEPLOY_HOOK
+        scope: env

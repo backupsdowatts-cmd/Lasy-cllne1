@@ -1,0 +1,9 @@
+
+# Simple Dockerfile for backend demo
+FROM node:18-alpine
+WORKDIR /app
+COPY backend/package*.json ./
+RUN npm install --prefix ./backend
+COPY backend ./backend
+EXPOSE 4000
+CMD ["node", "backend/server.js"]

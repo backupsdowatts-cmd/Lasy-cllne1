@@ -1,0 +1,9 @@
+
+# Simple Dockerfile for frontend demo (Next.js)
+FROM node:18-alpine
+WORKDIR /app
+COPY frontend/package*.json ./
+RUN npm install --prefix ./frontend
+COPY frontend ./frontend
+EXPOSE 3000
+CMD ["npm", "run", "dev", "--prefix", "frontend"]
